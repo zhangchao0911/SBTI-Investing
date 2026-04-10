@@ -161,12 +161,13 @@ function renderResult(s) {
   const color = s.color
 
   container.innerHTML = `
-    <!-- Type Header -->
-    <div class="type-card">
-      <div class="type-badge" style="background:${color}20;color:${color}">${s.cn}</div>
-      <div class="type-code" style="color:${color}">${s.code}</div>
-      <div class="type-tags">
-        ${s.tags.map(t => `<span class="type-tag">${t}</span>`).join('')}
+    <!-- Type Header - Gradient Poster -->
+    <div class="type-hero" style="background:linear-gradient(135deg, ${color}, ${adjustColor(color, -30)})">
+      <div class="type-hero-badge">${s.cn}</div>
+      <div class="type-hero-code">${s.code}</div>
+      <div class="type-hero-intro">${s.intro || ''}</div>
+      <div class="type-hero-tags">
+        ${s.tags.map(t => `<span class="type-hero-tag">${t}</span>`).join('')}
       </div>
     </div>
 
@@ -174,14 +175,14 @@ function renderResult(s) {
     <div class="section-card">
       <div class="section-title">🧠 你的投资性格</div>
       <p class="analysis-desc">${s.analysis.description}</p>
-      <div class="analysis-grid">
-        <div class="analysis-box">
-          <h4>💪 优势</h4>
-          <ul>${s.analysis.strengths.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="analysis-compact">
+        <div class="analysis-compact-col">
+          <span class="analysis-compact-label">💪 优势</span>
+          ${s.analysis.strengths.map(x => `<span class="analysis-compact-tag tag-good">${x}</span>`).join('')}
         </div>
-        <div class="analysis-box">
-          <h4>⚠️ 风险</h4>
-          <ul>${s.analysis.risks.map(x => `<li>${x}</li>`).join('')}</ul>
+        <div class="analysis-compact-col">
+          <span class="analysis-compact-label">⚠️ 风险</span>
+          ${s.analysis.risks.map(x => `<span class="analysis-compact-tag tag-warn">${x}</span>`).join('')}
         </div>
       </div>
     </div>
@@ -210,11 +211,18 @@ function renderResult(s) {
           <div class="alloc-bar">
             <div class="alloc-fill" style="width:${a.percentage}%;background:${a.color}"></div>
           </div>
-          <div class="alloc-reason">${a.reason}</div>
         </div>
       `).join('')}
     </div>
   `
+}
+
+function adjustColor(hex, amount) {
+  const num = parseInt(hex.replace('#', ''), 16)
+  const r = Math.min(255, Math.max(0, (num >> 16) + amount))
+  const g = Math.min(255, Math.max(0, ((num >> 8) & 0xFF) + amount))
+  const b = Math.min(255, Math.max(0, (num & 0xFF) + amount))
+  return '#' + (r << 16 | g << 8 | b).toString(16).padStart(6, '0')
 }
 
 // ========== Start ==========
