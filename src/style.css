@@ -275,6 +275,42 @@ body {
 .quick-tag:hover { background: var(--surface-hover); }
 .quick-tag:active { transform: scale(0.95); }
 
+/* ========== Guide Box ========== */
+.guide-box {
+  width: 100%;
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--surface);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+.guide-divider {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+.guide-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.guide-desc {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.guide-btn {
+  display: inline-block;
+  width: auto;
+  padding: 10px 32px;
+  font-size: 14px;
+}
+
 /* ========== Footer ========== */
 .home-footer, .result-footer {
   padding: 16px 24px 24px;
