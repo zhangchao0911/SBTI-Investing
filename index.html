@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SBTI 投资性格 - 输入你的人格，查看你的投资策略</title>
+  <meta name="description" content="输入你的SBTI人格类型，查看你适合的投资策略。27种人格，27种投资风格。仅供娱乐，不构成投资建议。" />
+  <meta name="theme-color" content="#8B5CF6" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- 首页 -->
+    <section id="page-home" class="page active">
+      <header class="header">
+        <h1 class="brand">SBTI Investing</h1>
+      </header>
+
+      <main class="home-main">
+        <div class="hero-icon">
+          <span class="icon-brain">🧠</span>
+          <span class="icon-chart">📈</span>
+        </div>
+
+        <h2 class="hero-title">发现你的投资性格</h2>
+        <p class="hero-sub">输入你的SBTI人格，查看专属投资策略</p>
+
+        <div class="search-box">
+          <input
+            id="input-code"
+            type="text"
+            placeholder="输入你的SBTI代码..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <div id="suggestions" class="suggestions hidden"></div>
+        </div>
+
+        <button id="btn-search" class="btn btn-primary">查看投资性格</button>
+
+        <div id="error-msg" class="error-msg hidden"></div>
+
+        <div class="quick-tags">
+          <span class="quick-label">常用类型</span>
+          <div class="quick-list" id="quick-list"></div>
+        </div>
+      </main>
+
+      <footer class="home-footer">
+        <div class="disclaimer">
+          <span class="warn-icon">⚠️</span>
+          <span>仅供娱乐，不构成投资建议。投资有风险，入市需谨慎。</span>
+        </div>
+        <div class="credit">
+          <p>基于 B站UP主 <a href="https://space.bilibili.com/417038183" target="_blank" rel="noopener">@蛆肉儿串儿</a> 原创 <a href="https://github.com/pingfanfan/SBTI" target="_blank" rel="noopener">SBTI 人格测试</a></p>
+          <p class="credit-sub"><a href="https://pingfanfan.github.io/SBTI/" target="_blank" rel="noopener">在线测试 →</a></p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="page-result" class="page">
+      <header class="header">
+        <button id="btn-back" class="btn-back">←</button>
+        <h1 class="brand">投资性格</h1>
+        <div class="header-spacer"></div>
+      </header>
+
+      <main class="result-main" id="result-content"></main>
+
+      <footer class="result-footer">
+        <div class="disclaimer">
+          <span class="warn-icon">⚠️</span>
+          <span>本工具仅供娱乐参考，不构成任何投资建议。SBTI人格测试与投资能力无关。投资有风险，入市需谨慎。</span>
+        </div>
+        <button id="btn-reset" class="btn btn-secondary">重新查询</button>
+      </footer>
+    </section>
+
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
